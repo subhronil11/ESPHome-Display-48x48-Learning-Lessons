@@ -36,11 +36,11 @@ logger:
 # Enable Home Assistant API
 api:
   encryption:
-    key: "7r0jNE1qz/B3IEQmTIuuNtzIhWQcbsFclg6Hb2miiFE="
+    key: !secret api_key
 
 ota:
   - platform: esphome
-    password: "601e1f9795e5f24ce9ba19291b54df87"
+    password: !secret ota_password
 
 wifi:
   ssid: !secret wifi_ssid
@@ -48,8 +48,8 @@ wifi:
 
   # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
-    ssid: "Aavya Fallback Hotspot"
-    password: "BA6yR7b6Euo7"
+    ssid: !secret ap_ssid
+    password: !secret ap_password
 # added from an online example
 
 captive_portal:
